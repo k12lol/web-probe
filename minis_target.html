@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>minis target</title></head>
+<body style="margin:0;min-height:100vh;background:#7a00cc;color:#fff;font:14px -apple-system,sans-serif;padding:60px 16px 16px;box-sizing:border-box;word-break:break-all">
+<div style="font:bold 28px -apple-system,sans-serif">MINIS PROBE TARGET</div>
+<div style="margin:6px 0 16px">harmless test page (k12lol.github.io/web-probe), no input, no tracking</div>
+<pre id="o" style="white-space:pre-wrap;font:12px monospace;background:rgba(0,0,0,.25);padding:8px"></pre>
+<script>
+// Reports only where this page is running. Sends nothing anywhere.
+var o = document.getElementById('o'); function log(k, v) { o.textContent += k + ': ' + v + '\n'; }
+log('location', location.href);
+log('referrer', document.referrer || '(none)');
+var framed; try { framed = window.top !== window; } catch (e) { framed = 'yes (cross-origin top)'; }
+log('in a frame', framed);
+log('userAgent', navigator.userAgent);
+log('viewport', innerWidth + 'x' + innerHeight);
+var h = (window.webkit && window.webkit.messageHandlers) ? Object.keys(window.webkit.messageHandlers) : [];
+log('webkit handlers (enumerable)', h.length ? h.join(', ') : '(none visible)');
+['TTMinis', 'tt', 'JSBridge', 'ToutiaoJSBridge', 'JS2NativeBridge', 'Native2JSBridge', 'byted_acrawler', 'lynx'].forEach(function (g) {
+  log('window.' + g, typeof window[g]);
+});
+</script></body></html>

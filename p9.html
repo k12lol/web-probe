@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>probe9</title></head>
+<body style="margin:0;background:#113;color:#9f9;font:13px monospace;padding:12px;word-break:break-all">
+<b>probe9: TikTok Minis (mini games) entry points, harmless targets</b>
+<p style="color:#ccc">Tap one button at a time. Note what opens, then close it and come back. Target page: minis_target.html (purple, shows where it runs).</p>
+<div id="b"></div><pre id="o"></pre>
+<script>
+var E = encodeURIComponent;
+var T = 'https://k12lol.github.io/web-probe/minis_target.html';
+var K = 'mgto41gaubcxu8ec';                       // client key of a public mini game (string in TikTok 47.9.0)
+var GAME = 'https://minis-mgto41gaubcxu8ec-v1-minigame.tiktok-minis.us/1un31srofh76b/1';
+var HIDE = '&hide_nav_bar=1&hide_status_bar=1&trans_status_bar=1&container_bg_color=00000000&should_full_screen=1';
+var C = [
+  ['M1 open public mini game by client key', 'aweme://minis/' + K],
+  ['M2 minis debug entry, url=target', 'aweme://minis/' + K + '/debug;url=' + E(T)],
+  ['M3 minis debug entry, url + runtimeUrl = target', 'aweme://minis/' + K + '/debug;url=' + E(T) + ';runtimeUrl=' + E(T)],
+  ['M4 M2 via outside scheme (snssdk1233)', 'snssdk1233://minis/' + K + '/debug;url=' + E(T)],
+  ['M5 mini game dev route', 'aweme://ttmg/dev/' + K],
+  ['M6 minis with client_key query', 'aweme://minis?client_key=' + K],
+  ['M7 minis with minis_url=target', 'aweme://minis/' + K + '?minis_url=' + E(T)],
+  ['M8 ad web view, url=target', 'aweme://adwebview?url=' + E(T)],
+  ['M9 ad web view, url=target + hide params', 'aweme://adwebview?url=' + E(T) + HIDE],
+  ['M10 plain link to a public game page', GAME],
+];
+var b = document.getElementById('b'), o = document.getElementById('o');
+C.forEach(function (c) {
+  var btn = document.createElement('button');
+  btn.textContent = c[0];
+  btn.style.cssText = 'display:block;width:100%;margin:0 0 10px;padding:12px;font:14px -apple-system,sans-serif;text-align:left';
+  btn.onclick = function () { o.textContent += new Date().toISOString().slice(11, 19) + ' ' + c[0] + '\n'; location.href = c[1]; };
+  b.appendChild(btn);
+});
+</script></body></html>
