@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>probe2</title></head>
+<body style="margin:0;background:#113;color:#9f9;font:15px monospace;padding:60px 16px;word-break:break-all"><b>web-probe: harmless test page (opens example.com only)</b><pre id="o"></pre>
+<script>
+var out = document.getElementById('o');
+function log(m) { m = String(m); out.textContent += m + '\n';  }
+var T = 'https://example.com/';
+var OPTS = '&use_spark=1&trans_status_bar=1&container_bg_color=00000000&loading_bg_color=00000000&hide_loading=1&width=100%25&height=100%25&radius=0&hide_nav_bar=1&hide_more=1&should_full_screen=1&hide_status_bar=1&hide_title_bar=1';
+var POP = 'webview_popup?url=' + encodeURIComponent(T) + OPTS;
+log('href: ' + location.href.slice(0, 300));
+log('UA: ' + navigator.userAgent);
+['ToutiaoJSBridge','JS2NativeBridge','JSBridge','Native2JSBridge','ttJSBridge','webkit','lynx','Spark'].forEach(function (k) { log('window.' + k + ': ' + typeof window[k]); });
+var mh = (window.webkit && window.webkit.messageHandlers) || {};
+['IESPiperProtocolVersion3_0','IESPiperProtocolVersion2_0','IESPiperProtocolVersion1_0','onMethodParams','bdhmRequest','postPIAMessage','IESConsoleHandler','iesJsBridgeTransferMonitorTraceMark'].forEach(function (k) { log('mh.' + k + ': ' + (mh[k] ? 'present' : 'absent')); });
+if (window.JSBridge) log('JSBridge keys: ' + Object.keys(window.JSBridge).join(',').slice(0, 400));
+if (window.ToutiaoJSBridge) log('ToutiaoJSBridge keys: ' + Object.keys(window.ToutiaoJSBridge).join(',').slice(0, 400));
+function call(b, name, func, params) {
+  try {
+    if (!b || typeof b.call !== 'function') { log(name + '.call n/a'); return; }
+    b.call(func, params, function (r) { log('<- ' + name + '.' + func + ' ' + JSON.stringify(r).slice(0, 500)); });
+    log('-> ' + name + '.' + func);
+  } catch (e) { log(name + '.' + func + ' threw ' + e); }
+}
+setTimeout(function () {
+  log('--- B1 appInfo');
+  call(window.JSBridge, 'JSBridge', 'appInfo', {});
+  call(window.ToutiaoJSBridge, 'ToutiaoJSBridge', 'appInfo', {});
+}, 2000);
+setTimeout(function () {
+  log('--- B2 open popup via bridge (target example.com)');
+  ['x.open','openSchema','open_schema','x.showPopup','x.openSchema'].forEach(function (f) {
+    var p = { schema: 'sslocal://' + POP, url: 'sslocal://' + POP };
+    call(window.JSBridge, 'JSBridge', f, p);
+    call(window.ToutiaoJSBridge, 'ToutiaoJSBridge', f, p);
+  });
+}, 5000);
+setTimeout(function () { log('--- A1 navigate aweme://'); location.href = 'aweme://' + POP; }, 16000);
+setTimeout(function () { log('--- A2 navigate sslocal://'); location.href = 'sslocal://' + POP; }, 22000);
+setTimeout(function () { log('--- done'); }, 26000);
+</script></body></html>
