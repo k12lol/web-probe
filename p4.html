@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>probe4</title></head>
+<body style="margin:0;background:#113;color:#9f9;font:15px monospace;padding:16px;word-break:break-all"><b>probe4: A2 then AG1 (harmless)</b><pre id="o"></pre>
+<script>
+var out = document.getElementById('o'); function log(m) { out.textContent += m + '\n'; }
+var HIDE = '&use_spark=1&trans_status_bar=1&container_bg_color=00000000&loading_bg_color=00000000&hide_loading=1&hide_nav_bar=1&hide_more=1&should_full_screen=1&hide_status_bar=1&hide_title_bar=1';
+var A2 = 'aweme://webview_popup?url=' + encodeURIComponent('https://www.tiktok.com/community-guidelines') + '&width=100%25&height=100%25&radius=0' + HIDE;
+var AG1 = 'aweme://webview?url=' + encodeURIComponent('https://k12lol.github.io/web-probe/p5.html') + HIDE;
+log('loaded ' + new Date().toISOString().slice(11, 19));
+setTimeout(function () { log('A2: aweme://webview_popup -> tiktok.com'); location.href = A2; }, 3000);
+setTimeout(function () { log('AG1: aweme://webview -> p5.html (hide params)'); location.href = AG1; }, 14000);
+</script></body></html>
