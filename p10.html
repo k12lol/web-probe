@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>probe10</title></head>
+<body style="margin:0;background:#113;color:#9f9;font:13px monospace;padding:60px 12px 12px;word-break:break-all">
+<b>probe10: landing page -> TikTok Mini (harmless)</b>
+<p style="color:#ccc">Mimics an ad landing page that sends the viewer into a mini. Auto-fires M1 after 2 s; buttons to retry.</p>
+<div id="b"></div><pre id="o"></pre>
+<script>
+var K = 'mnmejxy6xdxlh698';                     // DramaFable, a public mini on TikTok
+var C = [
+  ['M1 snssdk1233://minis/<key>', 'snssdk1233://minis/' + K],
+  ['M2 aweme://minis/<key>', 'aweme://minis/' + K],
+  ['M3 window.open snssdk1233://minis/<key>', null],
+];
+var o = document.getElementById('o'), b = document.getElementById('b');
+function log(m) { o.textContent += new Date().toISOString().slice(11, 19) + ' ' + m + '\n'; }
+function fire(c) { log(c[0]); if (c[1]) location.href = c[1]; else window.open('snssdk1233://minis/' + K); }
+C.forEach(function (c) {
+  var btn = document.createElement('button'); btn.textContent = c[0];
+  btn.style.cssText = 'display:block;width:100%;margin:0 0 10px;padding:12px;font:14px -apple-system,sans-serif;text-align:left';
+  btn.onclick = function () { fire(c); }; b.appendChild(btn);
+});
+log('loaded at ' + location.href);
+setTimeout(function () { fire(C[0]); }, 2000);
+</script></body></html>
