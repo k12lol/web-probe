@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>probe3</title></head>
+<body style="margin:0;background:#113;color:#9f9;font:13px monospace;padding:16px;word-break:break-all"><b>probe3: harmless bridge test (example.com only)</b><pre id="o"></pre>
+<script>
+var out = document.getElementById('o');
+function log(m) { out.textContent += String(m) + '\n'; }
+var T = 'https://example.com/';
+var OPTS = '&use_spark=1&trans_status_bar=1&container_bg_color=00000000&loading_bg_color=00000000&hide_loading=1&width=100%25&height=100%25&radius=0&hide_nav_bar=1&hide_more=1&should_full_screen=1&hide_status_bar=1&hide_title_bar=1';
+var SCHEMA = 'aweme://webview_popup?url=' + encodeURIComponent(T) + OPTS;
+var J = window.JS2NativeBridge;
+log('JS2NativeBridge keys: ' + (J ? Object.keys(J).join(',') : 'none'));
+try { log('JS2NativeBridge proto: ' + (J ? Object.getOwnPropertyNames(Object.getPrototypeOf(J)).join(',') : '')); } catch (e) {}
+// Catch any reply the app sends back into the page.
+['JSBridge','ToutiaoJSBridge','Native2JSBridge','JS2NativeBridge'].forEach(function (k) {
+  var o = window[k] || (window[k] = {});
+  ['_handleMessageFromApp','_handleMessageFromToutiao','_handleMessageFromNative','handleMessageFromApp'].forEach(function (f) {
+    var prev = o[f];
+    o[f] = function (m) { log('<- ' + k + '.' + f + ' ' + JSON.stringify(m).slice(0, 400)); if (typeof prev === 'function') try { return prev.apply(this, arguments); } catch (e) {} };
+  });
+});
+var mh = (window.webkit && window.webkit.messageHandlers) || {};
+var n = 0;
+function piper(func, params, ns) {
+  var id = 'p3_' + (++n);
+  var msg = { __msg_type: 'call', __callback_id: id, func: func, params: params, JSSDK: '1', namespace: ns || 'host', __iframe_url: location.href };
+  ['IESPiperProtocolVersion3_0', 'IESPiperProtocolVersion2_0', 'IESPiperProtocolVersion1_0'].forEach(function (h) {
+    if (!mh[h]) return;
+    try { mh[h].postMessage(JSON.stringify(msg)); log('-> ' + h + ' ' + func + ' (' + id + ')'); } catch (e) { log(h + ' ' + func + ' threw ' + e); }
+  });
+}
+setTimeout(function () { log('--- appInfo'); piper('appInfo', {}); }, 1500);
+setTimeout(function () {
+  log('--- open popup via bridge methods');
+  piper('x.open', { schema: SCHEMA });
+  piper('openSchema', { schema: SCHEMA });
+  piper('x.openSchema', { schema: SCHEMA });
+  piper('x.showSparkPopup', { url: T, schema: SCHEMA });
+  piper('showSparkPopup', { url: T, schema: SCHEMA });
+}, 5000);
+setTimeout(function () { log('--- done'); }, 12000);
+</script></body></html>
