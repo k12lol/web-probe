@@ -1,5 +1,7 @@
-// Only tinyurl.com goes through Burp on the Mac; everything else connects directly.
+// Only the ad's landing hosts (and mitm.it, for installing the mitmproxy certificate) go through mitmproxy
+// on the Mac (ttchain ad); everything else, TikTok's own traffic included, connects directly.
 function FindProxyForURL(url, host) {
-  if (dnsDomainIs(host, "tinyurl.com") || host == "tinyurl.com") return "PROXY 192.168.64.1:8080";
+  if (dnsDomainIs(host, "tinyurl.com") || host == "tinyurl.com" ||
+      dnsDomainIs(host, ".myshopify.com") || host == "mitm.it") return "PROXY 192.168.64.1:8899";
   return "DIRECT";
 }
