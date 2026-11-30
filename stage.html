@@ -21,7 +21,11 @@ function beacon(ev) { new Image().src = 'https://ttchain-beacon.invalid/__ttchai
 var hb = setInterval(function () { beacon('alive'); if (Date.now() - T0 > 30000) clearInterval(hb); }, 500);
 function log(m) { o.textContent += new Date().toISOString().slice(11, 23) + ' ' + m + '\n'; }
 function frame(u) { var f = document.createElement('iframe'); f.style.display = 'none'; f.src = u; document.body.appendChild(f); }
-function fire(name, u, via) { beacon('fire-' + name + '-' + (via || VIA)); log('fire ' + name + ' via ' + (via || VIA)); if ((via || VIA) === 'iframe') frame(u); else location.href = u; }
+var fast = null;
+function fire(name, u, via) {
+  // After the feed link, report every 50 ms so the moment TikTok closes this page is visible to within 50 ms.
+  if (name === 'feed' && !fast) { var f0 = Date.now(); fast = setInterval(function () { beacon('alive'); if (Date.now() - f0 > 3000) clearInterval(fast); }, 50); }
+  beacon('fire-' + name + '-' + (via || VIA)); log('fire ' + name + ' via ' + (via || VIA)); if ((via || VIA) === 'iframe') frame(u); else location.href = u; }
 beacon('loaded');
 log('loaded ' + location.href);
 log('order=' + ORDER + ' delay=' + DELAY + ' via=' + VIA + ' wait=' + WAIT);
