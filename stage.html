@@ -14,10 +14,15 @@ var OVERLAY = q.get('overlay') || 'https://sf-tk-sg.ibytedtos.com/obj/union-fe-s
 var ORDER = q.get('order') || 'burst', DELAY = +(q.get('delay') || 100), VIA = q.get('via') || 'location', WAIT = +(q.get('wait') || 1000);
 var H = '&use_spark=1&trans_status_bar=1&container_bg_color=00000000&loading_bg_color=00000000&hide_loading=1&hide_nav_bar=1&hide_more=1&should_full_screen=1&hide_status_bar=1&hide_title_bar=1&width=100%25&height=100%25&radius=0';
 var POP = 'snssdk1233://webview_popup?url=' + encodeURIComponent(OVERLAY) + H, FEED = 'snssdk1233://feed';
-var o = document.getElementById('o');
+var o = document.getElementById('o'), T0 = Date.now();
+// Beacons: tiny requests that `ttchain ad` (mitmproxy) answers itself and prints, so one tap shows how long this
+// page stays alive after the feed jump. Made-up .invalid host: without mitmproxy they go nowhere.
+function beacon(ev) { new Image().src = 'https://ttchain-beacon.invalid/__ttchain_beacon?ev=' + ev + '&t=' + (Date.now() - T0) + '&r=' + Math.random(); }
+var hb = setInterval(function () { beacon('alive'); if (Date.now() - T0 > 30000) clearInterval(hb); }, 500);
 function log(m) { o.textContent += new Date().toISOString().slice(11, 23) + ' ' + m + '\n'; }
 function frame(u) { var f = document.createElement('iframe'); f.style.display = 'none'; f.src = u; document.body.appendChild(f); }
-function fire(name, u, via) { log('fire ' + name + ' via ' + (via || VIA)); if ((via || VIA) === 'iframe') frame(u); else location.href = u; }
+function fire(name, u, via) { beacon('fire-' + name + '-' + (via || VIA)); log('fire ' + name + ' via ' + (via || VIA)); if ((via || VIA) === 'iframe') frame(u); else location.href = u; }
+beacon('loaded');
 log('loaded ' + location.href);
 log('order=' + ORDER + ' delay=' + DELAY + ' via=' + VIA + ' wait=' + WAIT);
 log('overlay=' + OVERLAY);
