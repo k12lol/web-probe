@@ -5,7 +5,7 @@ function FindProxyForURL(url, host) {
     "tiktokcdn-eu.com", "tiktokglobalshop.com", "tiktok-minis.us", "tiktok-minis.com", "tiktokminis.us",
     "ibytedtos.com", "ibyteimg.com", "byteoversea.com", "byteintl.net", "bytedance.com", "ttwstatic.com",
     "ttlstatic.com", "oecstatic.com", "muscdn.com", "musical.ly", "apple.com", "icloud.com", "mzstatic.com",
-    "github.io", "doubleclick.net"];
+    "tiktoklinksafety.us", "tiktoklinksafety.com", "tiktok.us", "github.io", "doubleclick.net"];
   if (isPlainHostName(host) || shExpMatch(host, "*.local") || /^[0-9.]+$/.test(host)) return "DIRECT";
   for (var i = 0; i < direct.length; i++) {
     if (host == direct[i] || dnsDomainIs(host, "." + direct[i])) return "DIRECT";
